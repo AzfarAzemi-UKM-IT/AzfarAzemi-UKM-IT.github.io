@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="e-Portfolio of Muhammad Azfar bin Azemi — Bachelor of Information Technology, UKM. Android app development focused on SDG 12.">
+  <title>e-Portfolio — Muhammad Azfar bin Azemi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ─── Reset ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    img, iframe { display: block; max-width: 100%; }
+
+    /* ─── Design Tokens ──────────────────────────────────────── */
+    :root {
+      --cream:       #F4F2EB;
+      --cream-dark:  #EAE7DC;
+      --amber:       #C9973E;
+      --amber-pale:  #F0D88A;
+      --forest:      #2B5C2B;
+      --forest-deep: #1C3D1C;
+      --dark:        #1A1C18;
+      --muted:       #677060;
+      --white:       #FFFFFF;
+      --border:      #DDE0D6;
+      --nav-h:       64px;
+      --r-md:        12px;
+      --r-lg:        16px;
+    }
+
+    /* ─── Base ───────────────────────────────────────────────── */
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      line-height: 1.6;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      line-height: 1.15;
+    }
+
+    /* ─── Navigation ─────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      height: var(--nav-h);
+      background: rgba(244, 242, 235, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6vw;
+      gap: 1rem;
+    }
+
+    .nav-logo {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--forest-deep);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .nav-logo span { color: var(--amber); }
+
+    .nav-links {
+      display: flex;
+      gap: 0.15rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      transition: color 0.18s, background 0.18s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--forest);
+      background: rgba(43, 92, 43, 0.08);
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--dark);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* ─── Hero ───────────────────────────────────────────────── */
+    #home {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - var(--nav-h));
+    }
+
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 7vh 5vw 7vh 7vw;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2rem, 4.5vw, 3.6rem);
+      font-weight: 700;
+      color: var(--forest-deep);
+      margin-bottom: 1.4rem;
+    }
+    .hero-text h1 em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--amber);
+    }
+
+    .hero-intro {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 46ch;
+      line-height: 1.75;
+      margin-bottom: 1.75rem;
+    }
+
+    .sdg-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--forest);
+      color: #fff;
+      border-radius: 100px;
+      padding: 0.45rem 1.1rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 2rem;
+      width: fit-content;
+    }
+    .sdg-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--amber-pale);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      row-gap: 0.4rem;
+      column-gap: 1rem;
+      font-size: 0.875rem;
+    }
+    .meta-label { color: var(--muted); font-weight: 500; }
+    .meta-value { color: var(--dark); font-weight: 500; }
+
+    /* Hero Right Panel */
+    .hero-panel {
+      background: var(--forest);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-watermark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      user-select: none;
+    }
+    .hero-watermark-text {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(7rem, 14vw, 13rem);
+      color: rgba(255,255,255,0.055);
+      line-height: 0.9;
+      text-align: center;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 3.5rem 2.5rem;
+    }
+
+    .app-icon {
+      width: 88px;
+      height: 88px;
+      background: var(--amber);
+      border-radius: 22px;
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+
+    .hero-app-name {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    .hero-app-tagline {
+      color: rgba(255,255,255,0.68);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      max-width: 26ch;
+      margin: 0 auto 2rem;
+    }
+    .hero-sdg-pill {
+      display: inline-block;
+      border: 1.5px solid rgba(255,255,255,0.28);
+      color: rgba(255,255,255,0.78);
+      padding: 0.3rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    /* ─── Section Base ───────────────────────────────────────── */
+    section { padding: 6rem 7vw; }
+
+    .sec-hd { margin-bottom: 3.5rem; }
+
+    .sec-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.5rem;
+    }
+
+    .sec-title {
+      font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+      font-weight: 700;
+      color: var(--forest-deep);
+    }
+
+    /* ─── Labs ───────────────────────────────────────────────── */
+    #labs { background: var(--white); }
+
+    .labs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.75rem;
+    }
+
+    .lab-card {
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      background: var(--white);
+      transition: box-shadow 0.22s, transform 0.22s;
+    }
+    .lab-card:hover {
+      box-shadow: 0 10px 36px rgba(43,92,43,0.11);
+      transform: translateY(-3px);
+    }
+
+    .video-box {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      background: #0f0f0f;
+    }
+    .video-box iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+
+    .lab-body { padding: 1.4rem 1.5rem 1.6rem; }
+
+    .lab-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--forest);
+      background: rgba(43, 92, 43, 0.09);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.55rem;
+    }
+
+    .lab-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .lab-desc {
+      font-size: 0.855rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 0.9rem;
+    }
+
+    .lab-reflection {
+      border-left: 3px solid var(--amber);
+      padding-left: 0.85rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-style: italic;
+      line-height: 1.7;
+    }
+
+    /* ─── Projects ───────────────────────────────────────────── */
+    #projects { background: var(--cream); }
+
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 54% 46%;
+      min-height: 400px;
+      margin-bottom: 2.5rem;
+      transition: box-shadow 0.22s;
+    }
+    .project-card:last-child { margin-bottom: 0; }
+    .project-card:hover {
+      box-shadow: 0 14px 52px rgba(43,92,43,0.13);
+    }
+
+    .proj-video {
+      position: relative;
+      background: #0f0f0f;
+    }
+    .proj-video iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .proj-body {
+      padding: 2.25rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .proj-num {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--amber);
+      opacity: 0.3;
+      line-height: 1;
+      margin-bottom: 0.1rem;
+    }
+
+    .proj-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .proj-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .proj-desc {
+      font-size: 0.865rem;
+      color: var(--muted);
+      line-height: 1.72;
+      margin-bottom: 1rem;
+    }
+
+    .proj-lesson {
+      border-left: 3px solid var(--amber);
+      padding-left: 0.85rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-style: italic;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .gh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--forest);
+      color: #fff;
+      padding: 0.62rem 1.25rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: background 0.18s, transform 0.15s;
+      width: fit-content;
+    }
+    .gh-btn:hover {
+      background: var(--forest-deep);
+      transform: translateY(-1px);
+    }
+    .gh-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* ─── Reflection ─────────────────────────────────────────── */
+    #reflection {
+      background: var(--forest);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #reflection::before {
+      content: '"';
+      position: absolute;
+      top: -0.15em;
+      left: 5vw;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 22rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.04);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    #reflection .sec-eyebrow { color: var(--amber-pale); }
+    #reflection .sec-title   { color: #fff; }
+
+    .refl-body {
+      position: relative;
+      z-index: 1;
+      max-width: 68ch;
+      font-size: 1.1rem;
+      line-height: 1.82;
+      color: rgba(255,255,255,0.8);
+    }
+    .refl-body p::first-letter {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 3.8rem;
+      font-weight: 700;
+      color: var(--amber);
+      float: left;
+      line-height: 0.82;
+      margin-right: 0.1em;
+      margin-top: 0.06em;
+    }
+
+    /* ─── Skills ─────────────────────────────────────────────── */
+    #skills { background: var(--white); }
+
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .skill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.48rem 1.05rem;
+      border-radius: 100px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border: 1.5px solid var(--border);
+      color: var(--dark);
+      background: var(--white);
+      transition: border-color 0.18s, background 0.18s, color 0.18s;
+      cursor: default;
+    }
+    .skill:hover {
+      border-color: var(--amber);
+      background: rgba(201, 151, 62, 0.07);
+      color: var(--forest-deep);
+    }
+    .skill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+
+    /* ─── Resources ──────────────────────────────────────────── */
+    #resources { background: var(--cream-dark); }
+
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .res-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.9rem 1.1rem;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--dark);
+      transition: border-color 0.18s;
+    }
+    .res-item:hover { border-color: var(--forest); }
+
+    .res-icon {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--forest);
+      flex-shrink: 0;
+    }
+
+    /* ─── Footer ─────────────────────────────────────────────── */
+    footer {
+      background: var(--forest-deep);
+      color: rgba(255,255,255,0.6);
+      padding: 2.5rem 7vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.855rem;
+    }
+
+    .footer-name {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+      margin-bottom: 0.2rem;
+    }
+    .footer-sub { color: rgba(255,255,255,0.45); font-size: 0.8rem; }
+
+    .footer-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.2rem;
+      text-align: right;
+    }
+
+    /* ─── Scroll-reveal utility ──────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ─── Responsive ─────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      #home { grid-template-columns: 1fr; }
+      .hero-panel { min-height: 280px; }
+
+      .project-card {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .proj-video {
+        height: 0;
+        padding-bottom: 56.25%;
+        position: relative;
+      }
+      .proj-video iframe {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+      }
+    }
+
+    @media (max-width: 680px) {
+      section { padding: 4rem 5vw; }
+
+      .hero-text { padding: 4rem 5vw; }
+
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: var(--nav-h);
+        left: 0; right: 0;
+        background: var(--cream);
+        flex-direction: column;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        padding: 0.5rem 0;
+        z-index: 199;
+        gap: 0;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li a { display: block; padding: 0.9rem 5vw; }
+
+      .nav-toggle { display: flex; }
+
+      .labs-grid { grid-template-columns: 1fr; }
+
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .footer-right {
+        align-items: flex-start;
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════ -->
+  <nav role="navigation" aria-label="Main navigation">
+    <a href="#home" class="nav-logo">an<span>Foid</span> Portfolio</a>
+
+    <ul class="nav-links" id="navLinks" role="list">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#labs">Labs</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#reflection">Reflection</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#resources">Resources</a></li>
+    </ul>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ═══════════════════════════════════════
+       HOME / HERO
+  ═══════════════════════════════════════ -->
+  <section id="home" aria-labelledby="hero-heading">
+
+    <div class="hero-text">
+      <p class="eyebrow">e-Portfolio · Mobile App Programming</p>
+      <h1 id="hero-heading">
+        Muhammad<br>
+        Azfar<br>
+        <em>bin Azemi</em>
+      </h1>
+      <p class="hero-intro">
+        Many households waste food due to poor planning and lack of nutritional information. <em>anFoid Food</em> solves this by providing a unified platform for recipe discovery, automated shopping lists, and a precise meal planner to ensure nothing in your pantry goes to waste.
+      </p>
+      <div class="sdg-badge" role="note" aria-label="SDG alignment">
+        <span class="sdg-dot" aria-hidden="true"></span>
+        SDG 12: Responsible Consumption &amp; Production
+      </div>
+      <dl class="meta-grid">
+        <dt class="meta-label">Matric No.</dt>
+        <dd class="meta-value">A212062</dd>
+        <dt class="meta-label">Programme</dt>
+        <dd class="meta-value">Bachelor of Information Technology with Honours</dd>
+        <dt class="meta-label">Instructor</dt>
+        <dd class="meta-value">Dr. Rimaniza binti Zainal Abidin</dd>
+      </dl>
+    </div>
+
+    <div class="hero-panel" role="img" aria-label="anFoid Food app branding — SDG 12 themed food management application">
+      <div class="hero-watermark" aria-hidden="true">
+        <div class="hero-watermark-text">SDG<br>12</div>
+      </div>
+      <div class="hero-inner">
+        <div class="app-icon" aria-hidden="true">🍽️</div>
+        <div class="hero-app-name">anFoid Food</div>
+        <p class="hero-app-tagline">Smarter meals. Zero waste. Better choices.</p>
+        <span class="hero-sdg-pill">SDG 12 · Responsible Consumption</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       LABS
+  ═══════════════════════════════════════ -->
+  <section id="labs" aria-labelledby="labs-heading">
+    <header class="sec-hd reveal">
+      <p class="sec-eyebrow">Practical Work</p>
+      <h2 id="labs-heading" class="sec-title">Labs</h2>
+    </header>
+
+    <div class="labs-grid">
+
+      <!-- Lab 1 -->
+      <article class="lab-card reveal" aria-labelledby="lab1-title">
+        <div class="video-box">
+          <iframe
+            src="https://www.youtube.com/embed/l6yeQTXxZRY"
+            title="Lab 1 — User Interface demo video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy"></iframe>
+        </div>
+        <div class="lab-body">
+          <span class="lab-tag">Lab 1</span>
+          <h3 id="lab1-title" class="lab-title">User Interface (UI)</h3>
+          <p class="lab-desc">Building foundational app layouts using Jetpack Compose composables — Rows, Columns, Box, and Modifier chains.</p>
+          <blockquote class="lab-reflection">
+            I learnt the basics of building UI using Rows, Columns, Box, and modifier. I learnt how to arrange UI elements and how they interact with each other.
+          </blockquote>
+        </div>
+      </article>
+
+      <!-- Lab 2 -->
+      <article class="lab-card reveal" aria-labelledby="lab2-title">
+        <div class="video-box">
+          <iframe
+            src="https://www.youtube.com/embed/JMnxBuYm3vw"
+            title="Lab 2 — Interaction demo video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy"></iframe>
+        </div>
+        <div class="lab-body">
+          <span class="lab-tag">Lab 2</span>
+          <h3 id="lab2-title" class="lab-title">Interaction</h3>
+          <p class="lab-desc">Making the app responsive and interactive through user input components and Compose state management.</p>
+          <blockquote class="lab-reflection">
+            I learnt how to make the app responsive and interactive. I learnt to use elements like TextField, Button, and state.
+          </blockquote>
+        </div>
+      </article>
+
+      <!-- Lab 3 -->
+      <article class="lab-card reveal" aria-labelledby="lab3-title">
+        <div class="video-box">
+          <iframe
+            src="https://www.youtube.com/embed/seiLTODWqlg"
+            title="Lab 3 — Material Design demo video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy"></iframe>
+        </div>
+        <div class="lab-body">
+          <span class="lab-tag">Lab 3</span>
+          <h3 id="lab3-title" class="lab-title">Material Design</h3>
+          <p class="lab-desc">Applying Material Theme Builder presets to craft a cohesive visual identity and ensure strong user-friendliness.</p>
+          <blockquote class="lab-reflection">
+            I learnt how to decorate the app using presets from Material Theme Builder. Decorating the app makes it more attractive and appealing, builds a brand identity, and ensures top-notch user-friendliness.
+          </blockquote>
+        </div>
+      </article>
+
+      <!-- Lab 4 -->
+      <article class="lab-card reveal" aria-labelledby="lab4-title">
+        <div class="video-box">
+          <iframe
+            src="https://www.youtube.com/embed/a3s-TBNzckg"
+            title="Lab 4 — Navigation demo video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy"></iframe>
+        </div>
+        <div class="lab-body">
+          <span class="lab-tag">Lab 4</span>
+          <h3 id="lab4-title" class="lab-title">Navigation</h3>
+          <p class="lab-desc">Implementing multi-screen navigation and using ViewModel to preserve state across screen transitions and recompositions.</p>
+          <blockquote class="lab-reflection">
+            I learnt how to implement a functionality for screen navigations in the app. I also learnt how ViewModel is used to preserve data across different screens and multiple recomposition.
+          </blockquote>
+        </div>
+      </article>
+
+      <!-- Lab 5 -->
+      <article class="lab-card reveal" aria-labelledby="lab5-title">
+        <div class="video-box">
+          <iframe
+            src="https://www.youtube.com/embed/myCXcYUDk_k"
+            title="Lab 5 — Room Database demo video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy"></iframe>
+        </div>
+        <div class="lab-body">
+          <span class="lab-tag">Lab 5</span>
+          <h3 id="lab5-title" class="lab-title">Room Database</h3>
+          <p class="lab-desc">Integrating persistent local storage with Room, the Repository pattern, and Data Access Objects (DAO).</p>
+          <blockquote class="lab-reflection">
+            I learnt how to implement databases in the app to store data permanently locally. I learnt how to use Room Database, Repository, and DAO.
+          </blockquote>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PROJECTS
+  ═══════════════════════════════════════ -->
+  <section id="projects" aria-labelledby="projects-heading">
+    <header class="sec-hd reveal">
+      <p class="sec-eyebrow">Featured Work</p>
+      <h2 id="projects-heading" class="sec-title">Projects</h2>
+    </header>
+
+    <!-- Project 1 -->
+    <article class="project-card reveal" aria-labelledby="proj1-title">
+      <div class="proj-video">
+        <iframe
+          src="https://www.youtube.com/embed/TdJwAEshqwI"
+          title="Project 1 — anFoid Food video showcase reel"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          loading="lazy"></iframe>
+      </div>
+      <div class="proj-body">
+        <div>
+          <div class="proj-num" aria-hidden="true">01</div>
+          <h3 id="proj1-title" class="proj-title">anFoid Food</h3>
+          <p class="proj-sub">Lab 4 + Working Features</p>
+          <p class="proj-desc">
+            Many households waste food due to poor planning and lack of nutritional information. This first release unifies recipe discovery, automated shopping lists, and a precise meal planner — preventing pantry waste through smart UI and navigation.
+          </p>
+          <blockquote class="proj-lesson">
+            I learnt to combine everything I've learnt from Lab 1 until Lab 4 into a single working app. This work helped me improve my overall understanding of my previous lessons.
+          </blockquote>
+        </div>
+        <a
+          href="https://github.com/kazerukashi/A212062_Rimaniza_Project1"
+          class="gh-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View Project 1 source code on GitHub">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+          </svg>
+          View on GitHub
+        </a>
+      </div>
+    </article>
+
+    <!-- Project 2 -->
+    <article class="project-card reveal" aria-labelledby="proj2-title">
+      <div class="proj-video">
+        <iframe
+          src="https://www.youtube.com/embed/4pV3HnQnm6k"
+          title="Project 2 — anFoid Food extended version video showcase reel"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          loading="lazy"></iframe>
+      </div>
+      <div class="proj-body">
+        <div>
+          <div class="proj-num" aria-hidden="true">02</div>
+          <h3 id="proj2-title" class="proj-title">anFoid Food</h3>
+          <p class="proj-sub">Lab 5 + API + Sensors + Cloud</p>
+          <p class="proj-desc">
+            An expanded iteration integrating the OpenFoodFacts API, barcode scanning via CameraX and ML Kit, Firebase Firestore cloud sync, and Room local persistence — delivering a fully data-driven and sensor-aware food management experience.
+          </p>
+          <blockquote class="proj-lesson">
+            I learnt to implement cloud storage, web API, and sensor integration. This work helped me learn how to make my app more realistic and use every feature an Android device has to offer.
+          </blockquote>
+        </div>
+        <a
+          href="https://github.com/kazerukashi/A212062_Rimaniza_Project2"
+          class="gh-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View Project 2 source code on GitHub">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+          </svg>
+          View on GitHub
+        </a>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       REFLECTION
+  ═══════════════════════════════════════ -->
+  <section id="reflection" aria-labelledby="reflection-heading">
+    <header class="sec-hd reveal">
+      <p class="sec-eyebrow">Learning Journey</p>
+      <h2 id="reflection-heading" class="sec-title">Reflection</h2>
+    </header>
+    <div class="refl-body reveal">
+      <p>
+        Developing this project has been a transformative experience that deepened my understanding of how mobile technology can address global issues like SDG 12. Integrating hardware sensors with the OpenFoodFacts API taught me the complexities of real-time data processing, while managing the synchronisation between Room and Firebase strengthened my skills in data architecture. I faced significant challenges with state management and security alerts, but overcoming them helped me adopt a more professional and proactive approach to software development. Ultimately, this journey has not only made me a better programmer but also highlighted the potential for digital solutions to promote more responsible and sustainable consumption habits.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SKILLS
+  ═══════════════════════════════════════ -->
+  <section id="skills" aria-labelledby="skills-heading">
+    <header class="sec-hd reveal">
+      <p class="sec-eyebrow">Technology</p>
+      <h2 id="skills-heading" class="sec-title">Skills &amp; Tech Stack</h2>
+    </header>
+    <div class="skills-wrap reveal" role="list" aria-label="Skills and technologies">
+      <span class="skill" role="listitem"><span class="skill-dot" aria-hidden="true"></span>Kotlin</span>
+      <span class="skill" role="listitem"><span class="skill-dot" aria-hidden="true"></span>Jetpack Compose</span>
+      <span class="skill" role="listitem"><span class="skill-dot" aria-hidden="true"></span>Room Database</span>
+      <span class="skill" role="listitem"><span class="skill-dot" aria-hidden="true"></span>Retrofit</span>
+      <span class="skill" role="listitem"><span class="skill-dot" aria-hidden="true"></span>Firebase Firestore</span>
+      <span class="skill" role="listitem"><span class="skill-dot" aria-hidden="true"></span>MVVM Architecture</span>
+      <span class="skill" role="listitem"><span class="skill-dot" aria-hidden="true"></span>REST API Integration</span>
+      <span class="skill" role="listitem"><span class="skill-dot" aria-hidden="true"></span>TensorFlow Lite</span>
+      <span class="skill" role="listitem"><span class="skill-dot" aria-hidden="true"></span>UI/UX Design</span>
+      <span class="skill" role="listitem"><span class="skill-dot" aria-hidden="true"></span>ML Kit</span>
+      <span class="skill" role="listitem"><span class="skill-dot" aria-hidden="true"></span>CameraX</span>
+      <span class="skill" role="listitem"><span class="skill-dot" aria-hidden="true"></span>Debugging</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       RESOURCES
+  ═══════════════════════════════════════ -->
+  <section id="resources" aria-labelledby="resources-heading">
+    <header class="sec-hd reveal">
+      <p class="sec-eyebrow">References</p>
+      <h2 id="resources-heading" class="sec-title">Resources</h2>
+    </header>
+    <ul class="res-grid reveal" aria-label="Libraries and services used">
+      <li class="res-item"><span class="res-icon" aria-hidden="true"></span>OpenFoodFacts API v2</li>
+      <li class="res-item"><span class="res-icon" aria-hidden="true"></span>Firebase Authentication</li>
+      <li class="res-item"><span class="res-icon" aria-hidden="true"></span>Firebase Firestore</li>
+      <li class="res-item"><span class="res-icon" aria-hidden="true"></span>Android CameraX</li>
+      <li class="res-item"><span class="res-icon" aria-hidden="true"></span>Google ML Kit Barcode Scanning</li>
+      <li class="res-item"><span class="res-icon" aria-hidden="true"></span>Android AlarmManager</li>
+      <li class="res-item"><span class="res-icon" aria-hidden="true"></span>Jetpack Compose</li>
+      <li class="res-item"><span class="res-icon" aria-hidden="true"></span>Navigation Compose</li>
+      <li class="res-item"><span class="res-icon" aria-hidden="true"></span>Room Persistence Library</li>
+      <li class="res-item"><span class="res-icon" aria-hidden="true"></span>Lifecycle ViewModel</li>
+      <li class="res-item"><span class="res-icon" aria-hidden="true"></span>Kotlin Coroutines</li>
+      <li class="res-item"><span class="res-icon" aria-hidden="true"></span>Kotlin Flow</li>
+      <li class="res-item"><span class="res-icon" aria-hidden="true"></span>Coil</li>
+      <li class="res-item"><span class="res-icon" aria-hidden="true"></span>Gson</li>
+      <li class="res-item"><span class="res-icon" aria-hidden="true"></span>Google Play Services Auth</li>
+      <li class="res-item"><span class="res-icon" aria-hidden="true"></span>Material Design 3</li>
+      <li class="res-item"><span class="res-icon" aria-hidden="true"></span>Material Icons Extended</li>
+      <li class="res-item"><span class="res-icon" aria-hidden="true"></span>Android Graphics Shapes</li>
+      <li class="res-item"><span class="res-icon" aria-hidden="true"></span>Android Studio Built-In Gemini</li>
+    </ul>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer>
+    <div>
+      <div class="footer-name">Muhammad Azfar bin Azemi</div>
+      <div class="footer-sub">Bachelor of Information Technology with Honours · Universiti Kebangsaan Malaysia</div>
+    </div>
+    <div class="footer-right">
+      <span>Matric No: A212062</span>
+      <span>Dr. Rimaniza binti Zainal Abidin</span>
+      <span>© 2025</span>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════
+       SCRIPTS
+  ═══════════════════════════════════════ -->
+  <script>
+    /* Mobile menu toggle */
+    const toggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    toggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    /* Active nav link on scroll */
+    const sections = document.querySelectorAll('section[id]');
+    const navAnchorMap = {};
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach(a => {
+      navAnchorMap[a.getAttribute('href').slice(1)] = a;
+    });
+
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const a = navAnchorMap[entry.target.id];
+        if (!a) return;
+        if (entry.isIntersecting) {
+          Object.values(navAnchorMap).forEach(el => el.classList.remove('active'));
+          a.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+
+    sections.forEach(s => navObserver.observe(s));
+
+    /* Scroll-reveal */
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+  </script>
+
+</body>
+</html>
